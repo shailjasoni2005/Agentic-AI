@@ -13,7 +13,7 @@ client = OpenAI(
     base_url=base_url
 )
 
-sentences = [
+sentences = [ 
     "I want to learn python prpgramming.",
     "I want to study coding in python.",
     "I love making chocolate cakes."
