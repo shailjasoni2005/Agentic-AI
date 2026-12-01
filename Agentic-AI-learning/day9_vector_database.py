@@ -26,6 +26,6 @@ results = collection.query(
     query_texts=["Tell me about AI"],
     n_results=2,
     # include=["documents","distances"]
-    where={"topic" : "Python"}
+    where={"topic" : "Machine learning"}
 )
 print(results)

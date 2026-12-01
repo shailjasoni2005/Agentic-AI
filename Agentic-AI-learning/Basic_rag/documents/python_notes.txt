@@ -1,0 +1,77 @@
+Python is a high-level, interpreted programming language created by Guido van Rossum and released in 1991.
+
+Key Features of Python:
+- Easy to read and write.
+- Object-oriented programming support.
+- Large standard library.
+- Cross-platform compatibility.
+- Dynamic typing.
+
+Python Data Types:
+1. int - Integer values.
+2. float - Decimal values.
+3. str - Text values.
+4. bool - True or False.
+5. list - Ordered and mutable collection.
+6. tuple - Ordered and immutable collection.
+7. dict - Key-value pairs.
+8. set - Unordered unique elements.
+
+Functions in Python:
+Functions are reusable blocks of code that perform a specific task.
+
+Example:
+def greet(name):
+    return f"Hello, {name}"
+
+print(greet("Shailja"))
+
+Object-Oriented Programming:
+Python supports classes and objects.
+
+Example:
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+Exception Handling:
+Python provides try-except blocks for handling runtime errors.
+
+Example:
+try:
+    num = int(input("Enter a number: "))
+except ValueError:
+    print("Invalid input")
+
+Popular Python Libraries:
+- NumPy for numerical computing.
+- Pandas for data analysis.
+- Matplotlib for data visualization.
+- Scikit-learn for machine learning.
+- FastAPI for web APIs.
+- LangChain for LLM applications.
+- ChromaDB for vector databases.
+
+Retrieval-Augmented Generation (RAG):
+RAG combines information retrieval with large language models.
+The general workflow is:
+1. Load documents.
+2. Split documents into chunks.
+3. Generate embeddings.
+4. Store embeddings in a vector database.
+5. Retrieve relevant chunks based on user queries.
+6. Send retrieved context to the LLM.
+7. Generate the final answer.
+
+Vector Databases:
+Vector databases store embeddings and help perform semantic search.
+Examples include ChromaDB, Pinecone, Weaviate, and FAISS.
+
+Benefits of RAG:
+- Reduces hallucinations.
+- Uses up-to-date external knowledge.
+- Provides source-aware responses.
+- Improves response accuracy.
