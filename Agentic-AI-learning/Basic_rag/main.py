@@ -28,11 +28,14 @@ def split_into_chunks(text,chunk_size=150, overlap=30):
         start += chunk_size - overlap
     return chunks
 
-chunks = split_into_chunks(document)
-
+chunks_300 = split_into_chunks(
+    document,
+    chunk_size=300,
+    overlap=30
+)
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
-embeddings = model.encode(chunks)
+embeddings = model.encode(chunks_300)
 
 chroma_client = chromadb.PersistentClient(
     path="./chroma_db"
@@ -43,9 +46,13 @@ collection = chroma_client.get_or_create_collection(
 )
 
 collection.upsert(
-    ids=[f"chunk_{i}" for i in range(len(chunks))],
-    documents=chunks,
-    embeddings=embeddings.tolist()
+    ids=[f"chunk_{i}" for i in range(len(chunks_300))],
+    documents=chunks_300,
+    embeddings=embeddings.tolist(),
+    metadata=[
+        {"topic": "Python", "source": "python_notes.txt"}
+        for _ in chunks_300
+    ]
 )
 
 
@@ -54,7 +61,8 @@ query_embedding = model.encode([query]).tolist()
 
 results = collection.query(
     query_embeddings=query_embedding,
-    n_results=3 
+    n_results=3,
+    where={"topic": "Python"}
 )
 retrieved_chunks = results["documents"][0]
 
